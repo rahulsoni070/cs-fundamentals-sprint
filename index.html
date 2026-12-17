@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS Fundamentals Sprint: 84 days, 1 hour a day</title>
+<meta name="claude:search" content="An 84-day computer science fundamentals study plan for placement interviews, one hour a day: OOP in C++, operating systems, DBMS and computer networks, then mock rounds. Each day lists free videos, readings and a small task with tick boxes, and progress is kept in the browser. Like a study tracker or syllabus checklist for CS core subjects.">
+<meta name="description" content="84-day CS fundamentals plan, 1 hour a day: OOP, OS, DBMS, networks and mocks. Free videos and readings.">
+<style>
+:root{
+  --bg:#f6f5f1;--card:#ffffff;--ink:#1d2430;--soft:#5b6472;--line:#e3e1da;
+  --acc:#1f6f6b;--acc2:#e7f2f1;--done:#2e7d4f;--warn:#b3261e;--tag:#6a3fb5;--tag2:#f1ebfa;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12161c;--card:#1a2029;--ink:#e8ebf0;--soft:#9aa4b2;--line:#2a323d;
+  --acc:#5cc2bb;--acc2:#1d3332;--done:#6fd19a;--warn:#ff8a80;--tag:#b99af0;--tag2:#2a2240;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--soft);margin:0 0 12px}
+.credit{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.tile b{display:block;font-size:22px}
+.tile span{color:var(--soft);font-size:12px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.box>summary{cursor:pointer;padding:10px 12px;font-weight:600}
+.box .in{padding:0 14px 12px;font-size:14px}
+.box ol,.box ul{padding-left:20px;margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+input[type=date]{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.ph{margin:22px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);display:flex;justify-content:space-between}
+details.day{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:6px 0}
+details.day>summary{list-style:none;cursor:pointer;padding:10px 12px;display:flex;gap:10px;align-items:center}
+details.day>summary::-webkit-details-marker{display:none}
+.dn{font-weight:700;min-width:58px;color:var(--acc)}
+.dt{flex:1}
+.dt small{display:block;color:var(--soft);font-size:12px}
+.cnt{font-size:12px;color:var(--soft);white-space:nowrap}
+.tag{font-size:11px;border-radius:99px;padding:1px 8px;background:var(--tag2);color:var(--tag);white-space:nowrap}
+details.day.full{opacity:.62}
+details.day.full .dn{color:var(--done)}
+details.day.today{outline:2px solid var(--acc)}
+.sec{padding:2px 14px 10px}
+.sec h4{margin:8px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+label.it{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
+label.it input{margin-top:4px;width:17px;height:17px;accent-color:var(--acc);flex:none}
+label.it.ck a,label.it.ck span.tx{text-decoration:line-through;color:var(--soft)}
+.note{background:var(--acc2);border-radius:8px;padding:8px 10px;font-size:14px;margin:8px 0 4px}
+.hide-done details.day.full{display:none}
+textarea{width:100%;min-height:70px;font:12px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px}
+.foot{color:var(--soft);font-size:13px;margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.warn{color:var(--warn);font-size:13px}
+pre.flow{font:12px/1.35 ui-monospace,monospace;background:var(--bg);border-radius:8px;padding:8px;overflow-x:auto}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)} h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>CS Fundamentals Sprint: 84 days</h1>
+<p class="sub">1 hour a day for 12 weeks. The 4 core subjects most companies ask about in placement and product-company interviews: OOP, Operating Systems, DBMS and Computer Networks. 78 free videos, 65 free readings, 14 interview-question and mock days.</p>
+
+<div class="credit">
+Built from the best free material: <a href="https://www.youtube.com/@CodeHelp" target="_blank" rel="noopener">CodeHelp</a> (Lakshay Kumar's OS and DBMS series, Love Babbar's OOP lectures), <a href="https://www.youtube.com/@KunalKushwaha" target="_blank" rel="noopener">Kunal Kushwaha</a> (networking), <a href="https://www.youtube.com/@GateSmashers" target="_blank" rel="noopener">Gate Smashers</a> (interview question sets), <a href="https://www.youtube.com/@ConceptandCoding" target="_blank" rel="noopener">Concept &amp;&amp; Coding</a> (SOLID and design patterns), <a href="https://www.geeksforgeeks.org/" target="_blank" rel="noopener">GeeksforGeeks</a>, <a href="https://www.interviewbit.com/" target="_blank" rel="noopener">InterviewBit</a> and <a href="https://leetcode.com/" target="_blank" rel="noopener">LeetCode</a>. This page only links to them. All content belongs to its creators.
+</div>
+
+<div class="tiles">
+  <div class="tile"><b id="sDays">0</b><span>days complete / 84</span></div>
+  <div class="tile"><b id="sVid">0</b><span>videos watched / 78</span></div>
+  <div class="tile"><b id="sRead">0</b><span>readings done / 65</span></div>
+  <div class="tile"><b id="sDes">0</b><span>question and mock days / 14</span></div>
+</div>
+<div class="bar"><i id="bar"></i></div>
+
+<details class="box">
+<summary>How a day works (1 hour)</summary>
+<div class="in">
+<pre class="flow">Watch (30-40 min)  >  Read (10 min)  >  Do (10-15 min)  >  tick the boxes</pre>
+<ol>
+<li><b>Days 1 to 12, OOP in C++:</b> classes, constructors, deep copy, the 4 pillars, virtual functions and vtable, SOLID, and 4 design patterns.</li>
+<li><b>Days 13 to 43, Operating Systems:</b> processes, threads, scheduling numericals, locks and semaphores, deadlock, paging, virtual memory.</li>
+<li><b>Days 44 to 63, DBMS:</b> ER diagrams (you draw your own Anvaya CRM), keys, normalization, ACID, isolation levels, indexing, NoSQL, interview SQL.</li>
+<li><b>Days 64 to 77, Computer Networks:</b> IP and ports, OSI and TCP/IP, HTTP, DNS, TCP vs UDP, the handshake, subnetting, NAT.</li>
+<li><b>Days 78 to 84, Mock and revise:</b> rapid-fire rounds per subject, your projects through a CS lens, and two mixed mocks.</li>
+<li><b>Interview questions are built in:</b> each subject ends with a question set (tagged <span class="tag">Questions</span>). Pause, answer first, then check.</li>
+<li><b>Every 7th day:</b> a light review day. Redo, redraw, rest.</li>
+<li><b>Long video?</b> Watch at 1.25x or 1.5x. Times in the video titles show where to start and stop. The 1 hour is a guide, not a rule.</li>
+<li><b>Keep one notebook</b> called CS Notes. Every "Do" task goes there. It becomes your last-week revision book.</li>
+</ol>
+</div>
+</details>
+
+<details class="box">
+<summary>What this plan skips on purpose</summary>
+<div class="in">
+<ol>
+<li><b>Full SQL course:</b> your Python plan already teaches SQL in days 47 to 70 (SQL 50, window functions, indexes, transactions). Here you only do the interview queries.</li>
+<li><b>HTTP and DNS deep dive:</b> your system design plan covers them in days 2 to 6. If you did those, watch the HTTP day here at 1.5x.</li>
+<li><b>Sharding, replication, CAP:</b> also in your system design plan. Here you get the short DBMS view.</li>
+<li><b>Compiler design, TOC, COA:</b> rarely asked in software interviews, so they are left out.</li>
+</ol>
+<p><b>Interview one-liner:</b> CS fundamentals are about knowing what happens under your code: how the OS runs it, how the database stores it, and how the network carries it.</p>
+</div>
+</details>
+
+<details class="box">
+<summary>Is my progress public?</summary>
+<div class="in">
+<p>No. Your ticks are saved only in this browser on this device (localStorage). They are not saved in the GitHub repo. Anyone else who opens this page starts with zero ticks and cannot see yours.</p>
+<p>Switching phone or laptop? Use <b>Backup</b> to copy a code, then <b>Restore</b> on the other device. Clearing browser data erases ticks, so take a backup now and then.</p>
+</div>
+</details>
+
+<div class="row">
+  <label for="start" style="font-size:13px">Start date:</label>
+  <input type="date" id="start">
+  <span id="startWarn" class="warn"></span>
+</div>
+<div class="row" id="chips"></div>
+<div class="row">
+  <button id="goBtn">Go to current day</button>
+  <button id="hideBtn">Hide done days</button>
+  <button id="backupBtn">Backup</button>
+  <button id="restoreBtn">Restore</button>
+  <button id="resetBtn">Reset</button>
+</div>
+<div id="bk" style="display:none" class="box"><div class="in" style="padding-top:12px">
+  <div id="bkMsg" style="font-size:13px;margin-bottom:6px"></div>
+  <textarea id="bkText"></textarea>
+  <div class="row"><button id="bkApply" style="display:none">Load this backup</button><button id="bkClose">Close</button></div>
+</div></div>
+
+<div id="list"></div>
+
+<div class="foot">
+Videos are free on YouTube and belong to their creators: CodeHelp (Lakshay Kumar, Love Babbar), Kunal Kushwaha, Gate Smashers and Concept &amp;&amp; Coding by Shrayansh Jain. Readings: <a href="https://www.geeksforgeeks.org/" target="_blank" rel="noopener">GeeksforGeeks</a>, <a href="https://www.interviewbit.com/" target="_blank" rel="noopener">InterviewBit</a> and problems from <a href="https://leetcode.com/" target="_blank" rel="noopener">LeetCode</a>. Links checked on 17 Dec 2026.
+</div>
+</div>
+
+<script>
+const DATA = [{"ph":0,"top":"Classes, objects and access modifiers","v":[{"id":"i_5pvt7ag7E","t":"Love Babbar L42: What is OOP, class, object, access modifiers, getters/setters (0:00 to 35:00)"}],"r":[{"t":"GfG: Object Oriented Programming in C++","u":"https://www.geeksforgeeks.org/cpp/object-oriented-programming-in-cpp/"}],"x":[{"t":"Write a C++ class Student with private marks and a getter/setter. Print sizeof an empty class and note why it is 1."}],"note":"","n":1},{"ph":0,"top":"Constructors, this, copy constructor","v":[{"id":"i_5pvt7ag7E","t":"Love Babbar L42: constructors, this keyword, copy constructor (35:14 to 59:46)","s":2114}],"r":[{"t":"GfG: Copy constructor in C++","u":"https://www.geeksforgeeks.org/cpp/copy-constructor-in-cpp/"}],"x":[{"t":"Write default, parameterised and copy constructors for Student. Answer out loud: why is the copy constructor parameter passed by reference?"}],"note":"","n":2},{"ph":0,"top":"Shallow vs deep copy, destructor, static","v":[{"id":"i_5pvt7ag7E","t":"Love Babbar L42: shallow vs deep copy, destructor, static members (59:46 to end)","s":3586}],"r":[{"t":"GfG: Rule of five in C++","u":"https://www.geeksforgeeks.org/cpp/rule-of-five-in-cpp/"}],"x":[{"t":"Make a class with a char* name. Show the shallow copy bug, then fix it with a deep copy."}],"note":"","n":3},{"ph":0,"top":"Encapsulation and inheritance basics","v":[{"id":"b3GccK5_KSQ","t":"Love Babbar L43: encapsulation, inheritance, access modifiers in inheritance (0:00 to 42:14)"}],"r":[],"x":[{"t":"Draw the table: public/protected/private base x public/protected/private inheritance. Fill all 9 cells from memory."}],"note":"","n":4},{"ph":0,"top":"Types of inheritance and the diamond problem","v":[{"id":"b3GccK5_KSQ","t":"Love Babbar L43: single, multilevel, multiple, hierarchical, hybrid, ambiguity (42:14 to 66:00)","s":2534}],"r":[{"t":"GfG: Virtual base class in C++","u":"https://www.geeksforgeeks.org/cpp/virtual-base-class-in-c/"}],"x":[{"t":"Write the diamond problem in C++ (A, B, C, D). Fix it with virtual inheritance."}],"note":"","n":5},{"ph":0,"top":"Polymorphism: overloading and overriding","v":[{"id":"b3GccK5_KSQ","t":"Love Babbar L43: compile-time and run-time polymorphism (66:00 to 90:00)","s":3960}],"r":[{"t":"GfG: Function overriding in C++","u":"https://www.geeksforgeeks.org/cpp/function-overriding-in-cpp/"}],"x":[{"t":"Overload operator+ for a Point class. Then override a speak() function in Dog and Cat."}],"note":"","n":6},{"ph":0,"top":"Weekly review (light day)","v":[],"r":[],"x":[{"t":"Re-write the C++ snippets from this week without looking."},{"t":"Read your notes for this week once."},{"t":"Write 3 questions you would ask an interviewer about these topics, then answer them."}],"note":"Sunday-style rest day. Keep it short, but do not skip it.","n":7},{"ph":0,"top":"Virtual functions, vtable and abstraction","v":[{"id":"b3GccK5_KSQ","t":"Love Babbar L43: abstraction (90:00 to end)","s":5400},{"id":"JeYx8vJB75Q","t":"CodeHelp OOP one shot: Abstraction chapter (4:44:09 to 5:16:12)","s":17049}],"r":[{"t":"GfG: Virtual function in C++","u":"https://www.geeksforgeeks.org/cpp/virtual-function-cpp/"},{"t":"GfG: Virtual vs pure virtual function","u":"https://www.geeksforgeeks.org/cpp/difference-between-virtual-function-and-pure-virtual-function-in-c/"}],"x":[{"t":"Explain vtable and vptr in 4 lines, with a small ASCII drawing. Then make Shape an abstract class with pure virtual area()."}],"note":"","n":8},{"ph":0,"top":"SOLID principles","v":[{"id":"XI7zep97c-Y","t":"Concept && Coding: SOLID principles with easy examples (Hindi)"},{"id":"129QkkXUHeQ","t":"Concept && Coding: Liskov Substitution Principle"}],"r":[{"t":"GfG: SOLID principles with real life examples","u":"https://www.geeksforgeeks.org/system-design/solid-principle-in-programming-understand-with-real-life-examples/"}],"x":[{"t":"For each SOLID letter write one line and one example from your Anvaya CRM or ShopEasy code."}],"note":"The videos write Java. The ideas are the same in C++ and JS.","n":9},{"ph":0,"top":"Design patterns 1: Singleton, Factory, Builder","v":[{"id":"OuNOyFg942M","t":"Concept && Coding: All creational design patterns"}],"r":[{"t":"GfG: Singleton design pattern","u":"https://www.geeksforgeeks.org/system-design/singleton-design-pattern/"},{"t":"GfG: Factory method design pattern","u":"https://www.geeksforgeeks.org/system-design/factory-method-for-designing-pattern/"}],"x":[{"t":"Write a thread-safe Singleton in C++ (a static local variable is enough). Say where Singleton is a bad idea."}],"note":"","n":10},{"ph":0,"top":"Design patterns 2: Strategy and Observer","v":[{"id":"u8DttUrXtEw","t":"Concept && Coding: Strategy design pattern (Hindi)"},{"id":"Ep9_Zcgst3U","t":"Concept && Coding: Observer design pattern (Hindi)"}],"r":[{"t":"GfG: Observer design pattern","u":"https://www.geeksforgeeks.org/system-design/observer-pattern-set-1-introduction/"}],"x":[{"t":"Name one place in React or Node where you already use Observer (hint: event listeners, useEffect subscriptions)."}],"note":"Long day. Watch Observer at 1.25x.","n":11},{"ph":0,"top":"OOP interview questions","v":[],"r":[{"t":"InterviewBit: OOPs interview questions","u":"https://www.interviewbit.com/oops-interview-questions/"},{"t":"GfG: C++ dynamic memory and OOP practice problems","u":"https://www.geeksforgeeks.org/cpp/cpp-dynamic-memory-and-oops-practice-problems/"},{"t":"GfG: Commonly asked C++ interview questions","u":"https://www.geeksforgeeks.org/cpp/commonly-asked-c-interview-questions-set-2/"}],"x":[{"t":"Answer 15 questions out loud with a 1-minute timer each. Star the ones you got stuck on."}],"note":"","q":1,"n":12},{"ph":1,"top":"What is an operating system","v":[{"id":"_TpOHMCODXo","t":"CodeHelp OS: Intro to the series"},{"id":"a1l4MceYHaQ","t":"CodeHelp OS: L1 What is an OS"}],"r":[{"t":"GfG: Operating systems interview questions (skim, come back later)","u":"https://www.geeksforgeeks.org/operating-systems/operating-systems-interview-questions/"}],"x":[{"t":"Write in 3 lines: what would break on your laptop if there was no OS?"}],"note":"","n":13},{"ph":1,"top":"Weekly review (light day)","v":[],"r":[],"x":[{"t":"Redo one numerical from this week (scheduling, Banker's or paging) on blank paper."},{"t":"Read your notes for this week once."},{"t":"Write 3 questions you would ask an interviewer about these topics, then answer them."}],"note":"Sunday-style rest day. Keep it short, but do not skip it.","n":14},{"ph":1,"top":"Types of operating systems","v":[{"id":"LBqNWOqSzBA","t":"CodeHelp OS: L2 Types of OS"}],"r":[],"x":[{"t":"Make a 2-column table: batch, multiprogramming, multitasking, real-time. One real example each."}],"note":"","n":15},{"ph":1,"top":"Multitasking vs multithreading","v":[{"id":"iAnEvdCya6M","t":"CodeHelp OS: L3 Multitasking vs multithreading"}],"r":[{"t":"GfG: Thread in operating system","u":"https://www.geeksforgeeks.org/operating-systems/thread-in-operating-system/"}],"x":[{"t":"Answer: is Node.js single threaded? Explain the event loop and the libuv thread pool in 5 lines."}],"note":"","n":16},{"ph":1,"top":"Components of an OS, kernel types","v":[{"id":"kHMXP_i6zew","t":"CodeHelp OS: L4 Components of OS"}],"r":[{"t":"GfG: Kernel in operating system","u":"https://www.geeksforgeeks.org/operating-systems/kernel-in-operating-system/"}],"x":[{"t":"Draw user space vs kernel space. Monolithic vs microkernel: one pro and one con each."}],"note":"","n":17},{"ph":1,"top":"System calls and how a computer boots","v":[{"id":"lo8Z61qCDqQ","t":"CodeHelp OS: L5 System calls"},{"id":"nAr2sLiLDWw","t":"CodeHelp OS: L6 How an OS boots"}],"r":[{"t":"GfG: Introduction of system call","u":"https://www.geeksforgeeks.org/operating-systems/introduction-of-system-call/"}],"x":[{"t":"Answer: what happens, step by step, when your C++ program calls cout?"}],"note":"","n":18},{"ph":1,"top":"32-bit vs 64-bit, and storage types","v":[{"id":"cE6WoaUnpAM","t":"CodeHelp OS: L7 32-bit vs 64-bit OS"},{"id":"KFIStTj2DFw","t":"CodeHelp OS: L8 Storages"}],"r":[],"x":[{"t":"Check your laptop: RAM, CPU cores, 32 or 64-bit. Draw the memory pyramid (registers to disk) with speed and size."}],"note":"","n":19},{"ph":1,"top":"What is a process","v":[{"id":"ev4PrTlTKzE","t":"CodeHelp OS: L9 Process"}],"r":[{"t":"GfG: Process management","u":"https://www.geeksforgeeks.org/operating-systems/introduction-of-process-management/"}],"x":[{"t":"Write the 5 fields of a PCB. Answer: process vs program vs thread."}],"note":"","n":20},{"ph":1,"top":"Weekly review (light day)","v":[],"r":[],"x":[{"t":"Redo one numerical from this week (scheduling, Banker's or paging) on blank paper."},{"t":"Read your notes for this week once."},{"t":"Write 3 questions you would ask an interviewer about these topics, then answer them."}],"note":"Sunday-style rest day. Keep it short, but do not skip it.","n":21},{"ph":1,"top":"Process states, context switch, zombie and orphan","v":[{"id":"BoH-yzA2nj8","t":"CodeHelp OS: L10 Process states"},{"id":"arlIBez-W_I","t":"CodeHelp OS: L11 Context switching, zombie and orphan"}],"r":[],"x":[{"t":"Draw the 5-state diagram from memory. Explain a zombie vs an orphan in 2 lines each."}],"note":"Long day. Watch at 1.25x.","n":22},{"ph":1,"top":"CPU scheduling: FCFS and convoy effect","v":[{"id":"lLmqbQnLM4A","t":"CodeHelp OS: L12 Convoy effect and FCFS"}],"r":[{"t":"GfG: CPU scheduling in operating systems","u":"https://www.geeksforgeeks.org/operating-systems/cpu-scheduling-in-operating-systems/"}],"x":[{"t":"Learn the 4 formulas: TAT = CT - AT, WT = TAT - BT. Solve one FCFS numerical with a Gantt chart."}],"note":"","n":23},{"ph":1,"top":"SJF, priority and round robin","v":[{"id":"AXrF0AmMYlc","t":"CodeHelp OS: L13 SJF, priority, round robin"}],"r":[],"x":[{"t":"Solve the same 4 processes with SJF and RR (quantum 2). Compare average waiting time."}],"note":"","n":24},{"ph":1,"top":"Multilevel queue scheduling","v":[{"id":"ly5Ume_Crsk","t":"CodeHelp OS: L14 MLQ and MLFQ"}],"r":[],"x":[{"t":"Answer: what is starvation and how does aging fix it? Then 2 more scheduling numericals."}],"note":"","n":25},{"ph":1,"top":"Concurrency and threads in C++","v":[{"id":"S7Aym-4-iUc","t":"CodeHelp OS: L15 Concurrency, threads in C++"}],"r":[{"t":"GfG: Multithreading in operating system","u":"https://www.geeksforgeeks.org/operating-systems/multithreading-in-operating-system/"}],"x":[{"t":"Write a C++ program that starts 2 std::thread and joins them."}],"note":"","n":26},{"ph":1,"top":"Critical section and race condition","v":[{"id":"6NEJ3-nOQek","t":"CodeHelp OS: L16 Critical section and race condition"}],"r":[{"t":"GfG: Process synchronization","u":"https://www.geeksforgeeks.org/operating-systems/introduction-of-process-synchronization/"}],"x":[{"t":"Make 2 threads add 1 to a counter 100000 times each. See the wrong answer, then fix it with std::mutex."}],"note":"","n":27},{"ph":1,"top":"Weekly review (light day)","v":[],"r":[],"x":[{"t":"Redo one numerical from this week (scheduling, Banker's or paging) on blank paper."},{"t":"Read your notes for this week once."},{"t":"Write 3 questions you would ask an interviewer about these topics, then answer them."}],"note":"Sunday-style rest day. Keep it short, but do not skip it.","n":28},{"ph":1,"top":"Condition variables and semaphores","v":[{"id":"AeDvGSbnoBE","t":"CodeHelp OS: L17 Condition variables and semaphores"}],"r":[{"t":"GfG: Semaphores in process synchronization","u":"https://www.geeksforgeeks.org/operating-systems/semaphores-in-process-synchronization/"}],"x":[{"t":"Answer: mutex vs semaphore vs binary semaphore. This is asked a lot."}],"note":"","n":29},{"ph":1,"top":"Classic problems: producer-consumer, reader-writer, dining philosophers","v":[{"id":"lY64CSlnjpg","t":"CodeHelp OS: L18 Producer-consumer"},{"id":"TyJ3as7haIU","t":"CodeHelp OS: L19 Reader-writer"},{"id":"PIaIJCUZbf4","t":"CodeHelp OS: L20 Dining philosophers"}],"r":[{"t":"GfG: Classical IPC problems","u":"https://www.geeksforgeeks.org/operating-systems/classical-ipc-problems/"}],"x":[{"t":"Write the producer-consumer pseudocode with 3 semaphores (mutex, empty, full) from memory."}],"note":"","n":30},{"ph":1,"top":"Deadlock: conditions and handling","v":[{"id":"pkTekFvauhU","t":"CodeHelp OS: L21 Deadlock part 1"}],"r":[{"t":"GfG: Introduction of deadlock","u":"https://www.geeksforgeeks.org/operating-systems/introduction-of-deadlock-in-operating-system/"}],"x":[{"t":"List the 4 Coffman conditions. For each, one way to break it."}],"note":"Long video. Watch at 1.25x.","n":31},{"ph":1,"top":"Banker's algorithm","v":[{"id":"dupdUhx1fns","t":"CodeHelp OS: L22 Deadlock part 2, Banker's algorithm"}],"r":[],"x":[{"t":"Solve one Banker's algorithm safe-sequence numerical on paper."}],"note":"","n":32},{"ph":1,"top":"Concurrency coding questions","v":[{"id":"pOfDCjYm6Kk","t":"CodeHelp OS: L23 LeetCode concurrency problems"}],"r":[{"t":"LeetCode 1114: Print in Order","u":"https://leetcode.com/problems/print-in-order/"}],"x":[{"t":"Solve LeetCode 1114 in C++ with a mutex and condition variable."}],"note":"","q":1,"n":33},{"ph":1,"top":"Memory management: contiguous allocation","v":[{"id":"ZNcArN7ODrw","t":"CodeHelp OS: L24 Memory management, contiguous allocation"}],"r":[],"x":[{"t":"Answer: internal vs external fragmentation, with one picture each."}],"note":"","n":34},{"ph":1,"top":"Weekly review (light day)","v":[],"r":[],"x":[{"t":"Redo one numerical from this week (scheduling, Banker's or paging) on blank paper."},{"t":"Read your notes for this week once."},{"t":"Write 3 questions you would ask an interviewer about these topics, then answer them."}],"note":"Sunday-style rest day. Keep it short, but do not skip it.","n":35},{"ph":1,"top":"Free space management","v":[{"id":"_hrKEA1sEUo","t":"CodeHelp OS: L25 Free space management"}],"r":[],"x":[{"t":"First fit, best fit, worst fit: solve one allocation numerical."}],"note":"","n":36},{"ph":1,"top":"Paging","v":[{"id":"P65WxiAjySs","t":"CodeHelp OS: L26 Paging"}],"r":[{"t":"GfG: Paging in operating system","u":"https://www.geeksforgeeks.org/operating-systems/paging-in-operating-system/"}],"x":[{"t":"Draw logical address = page number + offset, and how the page table and TLB turn it into a physical address."}],"note":"","n":37},{"ph":1,"top":"Segmentation","v":[{"id":"fRPz3dQ2LZc","t":"CodeHelp OS: L27 Segmentation"}],"r":[{"t":"GfG: Segmentation in operating system","u":"https://www.geeksforgeeks.org/operating-systems/segmentation-in-operating-system/"}],"x":[{"t":"Make a table: paging vs segmentation (size, fragmentation, who sees it)."}],"note":"","n":38},{"ph":1,"top":"Virtual memory and page faults","v":[{"id":"U7wsluje5lU","t":"CodeHelp OS: L28 Virtual memory, demand paging, page fault"}],"r":[{"t":"GfG: Virtual memory in operating system","u":"https://www.geeksforgeeks.org/operating-systems/virtual-memory-in-operating-system/"}],"x":[{"t":"Write the steps the OS takes on a page fault, 1 line each."}],"note":"","n":39},{"ph":1,"top":"Page replacement: FIFO, optimal, LRU","v":[{"id":"S727dgU0pU8","t":"CodeHelp OS: L29 Page replacement algorithms"}],"r":[{"t":"GfG: Page replacement algorithms","u":"https://www.geeksforgeeks.org/operating-systems/page-replacement-algorithms-in-operating-systems/"},{"t":"LeetCode 146: LRU Cache","u":"https://leetcode.com/problems/lru-cache/"}],"x":[{"t":"Solve one page-fault numerical with FIFO and LRU. Then try LeetCode 146 (hash map + linked list)."}],"note":"","n":40},{"ph":1,"top":"Thrashing","v":[{"id":"gA34TuSHAHk","t":"CodeHelp OS: L30 Thrashing"}],"r":[{"t":"GfG: OS last minute notes","u":"https://www.geeksforgeeks.org/operating-systems/last-minute-notes-operating-systems/"}],"x":[{"t":"Answer: why does adding more processes sometimes make the computer slower?"}],"note":"","n":41},{"ph":1,"top":"Weekly review (light day)","v":[],"r":[],"x":[{"t":"Redo one numerical from this week (scheduling, Banker's or paging) on blank paper."},{"t":"Read your notes for this week once."},{"t":"Write 3 questions you would ask an interviewer about these topics, then answer them."}],"note":"Sunday-style rest day. Keep it short, but do not skip it.","n":42},{"ph":1,"top":"OS interview questions","v":[{"id":"h8J7X1cEG4E","t":"Gate Smashers: OS interview questions (30 questions)"}],"r":[{"t":"InterviewBit: Operating system interview questions","u":"https://www.interviewbit.com/operating-system-interview-questions/"}],"x":[{"t":"Pause after each question and answer before he does. Star the ones you missed."}],"note":"","q":1,"n":43},{"ph":2,"top":"What is a DBMS","v":[{"id":"eYpXCdvKwEQ","t":"CodeHelp DBMS: Intro to the series"},{"id":"TYo_CUnIWP8","t":"CodeHelp DBMS: L1 What is DBMS"}],"r":[],"x":[{"t":"Answer: why use a DBMS instead of saving data in files? Give 4 reasons."}],"note":"Long day. Watch at 1.25x.","n":44},{"ph":2,"top":"DBMS architecture and the DBA","v":[{"id":"mYI2nopkQJE","t":"CodeHelp DBMS: L2 Architecture, 3 schema levels, DBA"}],"r":[],"x":[{"t":"Draw the 3 levels (view, logical, physical). Answer: what is data independence?"}],"note":"Long video. Watch at 1.5x, about 50 minutes.","n":45},{"ph":2,"top":"ER model","v":[{"id":"kMHJhhIx5k4","t":"CodeHelp DBMS: L3 ER model"}],"r":[],"x":[{"t":"List entity, weak entity, attribute types and relationship types with one example each."}],"note":"Watch at 1.25x.","n":46},{"ph":2,"top":"Extended ER, and your own project","v":[{"id":"8_dMPX6_qiY","t":"CodeHelp DBMS: L4 Extended ER features"}],"r":[],"x":[{"t":"Draw the ER diagram of your Anvaya CRM (leads, agents, comments, tags). You can explain this in interviews."}],"note":"","n":47},{"ph":2,"top":"ER design practice: bank and Facebook","v":[{"id":"w-VfTUvxETQ","t":"CodeHelp DBMS: L5 Banking system ER"},{"id":"sQ1AcVYP18c","t":"CodeHelp DBMS: L6 Facebook ER"}],"r":[],"x":[{"t":"Without looking, draw the ER for a college library. Then compare with how he designs."}],"note":"","n":48},{"ph":2,"top":"Weekly review (light day)","v":[],"r":[],"x":[{"t":"Explain this week's topics to Amit (or a wall) for 10 minutes. Redraw one ER or table."},{"t":"Read your notes for this week once."},{"t":"Write 3 questions you would ask an interviewer about these topics, then answer them."}],"note":"Sunday-style rest day. Keep it short, but do not skip it.","n":49},{"ph":2,"top":"Relational model and keys","v":[{"id":"kUk8PgORTzo","t":"CodeHelp DBMS: L7 Relational model"}],"r":[],"x":[{"t":"Write super, candidate, primary, alternate and foreign key in one line each with a Student table example."}],"note":"Watch at 1.25x.","n":50},{"ph":2,"top":"ER diagram to tables","v":[{"id":"_xHl2gpoXqI","t":"CodeHelp DBMS: L8 Transform ER model to relational model"}],"r":[],"x":[{"t":"Turn your Anvaya CRM ER diagram into SQL tables with keys. How does that compare with your MongoDB schema?"}],"note":"","n":51},{"ph":2,"top":"SQL queries asked in interviews","v":[{"id":"vIq9zkpGWc8","t":"CodeHelp DBMS: L10 Common SQL queries for interviews"}],"r":[{"t":"LeetCode 176: Second Highest Salary","u":"https://leetcode.com/problems/second-highest-salary/"}],"x":[{"t":"Solve LeetCode 176 two ways: LIMIT/OFFSET and a subquery."}],"note":"The full SQL course is in your Python plan (days 47 to 70), so this plan only does interview queries. Watch at 1.5x.","q":1,"n":52},{"ph":2,"top":"Normalization","v":[{"id":"nweGaymEwGM","t":"CodeHelp DBMS: L11 Normalisation"}],"r":[{"t":"GfG: Normal forms in DBMS","u":"https://www.geeksforgeeks.org/dbms/normal-forms-in-dbms/"},{"t":"GfG: Boyce-Codd normal form (BCNF)","u":"https://www.geeksforgeeks.org/dbms/boyce-codd-normal-form-bcnf/"}],"x":[{"t":"Take a messy table (student, course, teacher, phone) and bring it to 3NF step by step."}],"note":"Watch at 1.25x.","n":53},{"ph":2,"top":"Transactions and ACID","v":[{"id":"sS4gadQw5iM","t":"CodeHelp DBMS: L12 Transactions and ACID"}],"r":[{"t":"GfG: ACID properties","u":"https://www.geeksforgeeks.org/dbms/acid-properties-in-dbms/"},{"t":"GfG: Transaction isolation levels","u":"https://www.geeksforgeeks.org/dbms/transaction-isolation-levels-dbms/"}],"x":[{"t":"Explain ACID with a bank transfer from Rahul to Amit, one line per letter."}],"note":"","n":54},{"ph":2,"top":"Atomicity, durability and concurrency control","v":[{"id":"iNAaZNC7prE","t":"CodeHelp DBMS: L13 How atomicity and durability are implemented"}],"r":[{"t":"GfG: Concurrency problems in DBMS","u":"https://www.geeksforgeeks.org/dbms/concurrency-problems-in-dbms-transactions/"},{"t":"GfG: Two-phase locking","u":"https://www.geeksforgeeks.org/dbms/two-phase-locking-protocol/"}],"x":[{"t":"Name dirty read, non-repeatable read and phantom read, and which isolation level stops each."}],"note":"","n":55},{"ph":2,"top":"Weekly review (light day)","v":[],"r":[],"x":[{"t":"Explain this week's topics to Amit (or a wall) for 10 minutes. Redraw one ER or table."},{"t":"Read your notes for this week once."},{"t":"Write 3 questions you would ask an interviewer about these topics, then answer them."}],"note":"Sunday-style rest day. Keep it short, but do not skip it.","n":56},{"ph":2,"top":"Indexing","v":[{"id":"Fr-0rNhIECw","t":"CodeHelp DBMS: L14 Indexing"}],"r":[{"t":"GfG: Indexing techniques in DBMS","u":"https://www.geeksforgeeks.org/dbms/difference-between-indexing-techniques-in-dbms/"}],"x":[{"t":"Answer: why is a B+ tree used for indexes? Why not index every column?"}],"note":"","n":57},{"ph":2,"top":"NoSQL","v":[{"id":"hl65apHxp64","t":"CodeHelp DBMS: L15 NoSQL databases"}],"r":[{"t":"GfG: ACID vs BASE","u":"https://www.geeksforgeeks.org/dbms/acid-model-vs-base-model-for-database/"}],"x":[{"t":"Answer: why did you pick MongoDB for your MERN projects? When would you pick SQL instead?"}],"note":"Long video. Watch at 1.5x.","n":58},{"ph":2,"top":"Types of databases, clustering and replication","v":[{"id":"ItjrKq7c-h4","t":"CodeHelp DBMS: L16 Types of databases"},{"id":"Xt3HWe8W67Q","t":"CodeHelp DBMS: L17 Clustering and replication"}],"r":[],"x":[{"t":"Make a table: relational, document, key-value, graph, column. One real product each."}],"note":"","n":59},{"ph":2,"top":"Partitioning, sharding and CAP","v":[{"id":"TlIX427wKDg","t":"CodeHelp DBMS: L18 Partitioning and sharding"},{"id":"EIl02n-FxTg","t":"CodeHelp DBMS: L20 CAP theorem"}],"r":[],"x":[{"t":"Answer: partitioning vs sharding. Then CAP in 3 lines."}],"note":"Your system design plan also covers sharding and CAP. If you have done it, skim at 1.5x.","n":60},{"ph":2,"top":"DBMS interview questions","v":[{"id":"YeYl-s7KAFM","t":"Gate Smashers: DBMS interview questions"}],"r":[{"t":"GfG: Commonly asked DBMS interview questions","u":"https://www.geeksforgeeks.org/dbms/commonly-asked-dbms-interview-questions/"},{"t":"InterviewBit: DBMS interview questions","u":"https://www.interviewbit.com/dbms-interview-questions/"}],"x":[{"t":"Pause after each question and answer first. Star the ones you missed."}],"note":"","q":1,"n":61},{"ph":2,"top":"SQL interview questions","v":[{"id":"YdoR3bGAEx4","t":"Gate Smashers: SQL interview questions (20 queries)"}],"r":[{"t":"LeetCode 177: Nth Highest Salary","u":"https://leetcode.com/problems/nth-highest-salary/"},{"t":"GfG: Transactions and concurrency interview questions","u":"https://www.geeksforgeeks.org/dbms/transactions-concurrency-recovery-interview-questions/"}],"x":[{"t":"Write each query before he shows it. Then solve LeetCode 177."}],"note":"","q":1,"n":62},{"ph":2,"top":"Weekly review (light day)","v":[],"r":[],"x":[{"t":"Explain this week's topics to Amit (or a wall) for 10 minutes. Redraw one ER or table."},{"t":"Read your notes for this week once."},{"t":"Write 3 questions you would ask an interviewer about these topics, then answer them."}],"note":"Sunday-style rest day. Keep it short, but do not skip it.","n":63},{"ph":3,"top":"How the internet started, client-server, protocols","v":[{"id":"IPvYjXCsTg8","t":"Kunal Kushwaha networking course: intro to protocols (0:00 to 24:20)"}],"r":[{"t":"GfG: Computer networks interview questions (skim, come back later)","u":"https://www.geeksforgeeks.org/computer-networks/commonly-asked-computer-networks-interview-questions-set-1/"}],"x":[{"t":"Write in 3 lines: what is a protocol? Name 5 you used this week."}],"note":"","n":64},{"ph":3,"top":"IP addresses and port numbers","v":[{"id":"IPvYjXCsTg8","t":"Kunal Kushwaha networking course: IP address, ports, submarine cables (24:20 to 48:00)","s":1460}],"r":[{"t":"GfG: Structure and types of IP address","u":"https://www.geeksforgeeks.org/computer-networks/structure-and-types-of-ip-address/"},{"t":"GfG: 50 common ports","u":"https://www.geeksforgeeks.org/computer-networks/50-common-ports-you-should-know/"}],"x":[{"t":"Learn these ports: 22, 25, 53, 80, 443, 3306, 5432, 27017 (your MongoDB)."}],"note":"","n":65},{"ph":3,"top":"LAN, WAN, router, modem, topologies","v":[{"id":"IPvYjXCsTg8","t":"Kunal Kushwaha networking course: LAN/MAN/WAN, modem, router, topologies (48:00 to 1:06:33)","s":2880}],"r":[{"t":"GfG: MAC address","u":"https://www.geeksforgeeks.org/computer-networks/mac-address-in-computer-network/"}],"x":[{"t":"Answer: IP address vs MAC address. Who uses which?"}],"note":"","n":66},{"ph":3,"top":"OSI model and TCP/IP model","v":[{"id":"IPvYjXCsTg8","t":"Kunal Kushwaha networking course: OSI 7 layers and TCP/IP model (1:06:33 to 1:30:20)","s":3993}],"r":[{"t":"GfG: OSI model","u":"https://www.geeksforgeeks.org/computer-networks/open-systems-interconnection-model-osi/"},{"t":"GfG: TCP/IP model","u":"https://www.geeksforgeeks.org/computer-networks/tcp-ip-model/"}],"x":[{"t":"Write the 7 layers top to bottom with one protocol and one device each. Learn a memory line for them."}],"note":"","n":67},{"ph":3,"top":"Client-server, P2P, devices and sockets","v":[{"id":"IPvYjXCsTg8","t":"Kunal Kushwaha networking course: architectures, devices, sockets, ports (1:30:20 to 1:53:12)","s":5420}],"r":[],"x":[{"t":"Run in a terminal: ipconfig (or ifconfig), ping google.com, tracert/traceroute google.com, nslookup google.com. Write what each told you."}],"note":"","n":68},{"ph":3,"top":"HTTP, methods, status codes, cookies, email","v":[{"id":"IPvYjXCsTg8","t":"Kunal Kushwaha networking course: HTTP, methods, status codes, cookies, email (1:53:12 to 2:19:00)","s":6792}],"r":[],"x":[{"t":"Open DevTools Network tab on your deployed MERN app. Find one GET, one POST, a 200, a 304 and a 401 or 404."}],"note":"Your system design plan covers HTTP in days 2 to 6. If you have done those, watch at 1.5x.","n":69},{"ph":3,"top":"Weekly review (light day)","v":[],"r":[],"x":[{"t":"Redraw OSI, the handshake and a DNS lookup from memory."},{"t":"Read your notes for this week once."},{"t":"Write 3 questions you would ask an interviewer about these topics, then answer them."}],"note":"Sunday-style rest day. Keep it short, but do not skip it.","n":70},{"ph":3,"top":"DNS","v":[{"id":"IPvYjXCsTg8","t":"Kunal Kushwaha networking course: DNS and start of the transport layer (2:19:00 to 2:47:35)","s":8340}],"r":[{"t":"GfG: Domain Name System","u":"https://www.geeksforgeeks.org/computer-networks/domain-name-system-dns-in-application-layer/"},{"t":"GfG: Why DNS uses UDP","u":"https://www.geeksforgeeks.org/computer-networks/why-does-dns-use-udp-and-not-tcp/"}],"x":[{"t":"Draw a DNS lookup: browser cache, resolver, root, TLD, authoritative server."}],"note":"","n":71},{"ph":3,"top":"Transport layer and UDP","v":[{"id":"IPvYjXCsTg8","t":"Kunal Kushwaha networking course: checksum, timers, UDP (2:47:35 to 3:02:05)","s":10055}],"r":[{"t":"GfG: TCP vs UDP","u":"https://www.geeksforgeeks.org/computer-networks/differences-between-tcp-and-udp/"}],"x":[{"t":"Make a table: TCP vs UDP with 6 rows. Name 3 apps that use UDP."}],"note":"","n":72},{"ph":3,"top":"TCP and the 3-way handshake","v":[{"id":"IPvYjXCsTg8","t":"Kunal Kushwaha networking course: TCP and 3-way handshake (3:02:05 to 3:13:40)","s":10925}],"r":[{"t":"GfG: TCP connection establishment","u":"https://www.geeksforgeeks.org/computer-networks/tcp-connection-establishment/"}],"x":[{"t":"Draw the 3-way handshake (SYN, SYN-ACK, ACK) and the 4-way close from memory."}],"note":"","n":73},{"ph":3,"top":"Network layer, IP and subnetting","v":[{"id":"IPvYjXCsTg8","t":"Kunal Kushwaha networking course: network layer, control plane, IP, packets (3:13:40 to 3:41:42)","s":11620}],"r":[{"t":"GfG: Introduction to subnetting","u":"https://www.geeksforgeeks.org/computer-networks/introduction-to-subnetting/"}],"x":[{"t":"For 192.168.1.0/26 find: number of subnets, hosts per subnet, first and last host."}],"note":"","n":74},{"ph":3,"top":"IPv4 vs IPv6, NAT, data link layer","v":[{"id":"IPvYjXCsTg8","t":"Kunal Kushwaha networking course: IPv4 vs IPv6, middle boxes, NAT, data link layer (3:41:42 to end)","s":13302}],"r":[{"t":"GfG: FLSM and VLSM numericals","u":"https://www.geeksforgeeks.org/computer-networks/fixed-length-and-variable-length-subnet-mask-numericals/"}],"x":[{"t":"Answer: why does NAT exist? Then solve 2 subnetting numericals."}],"note":"","n":75},{"ph":3,"top":"Networking interview questions","v":[{"id":"skvCwFPZ7zM","t":"Gate Smashers: Computer networks interview questions"}],"r":[{"t":"GfG: Transport and application layer questions","u":"https://www.geeksforgeeks.org/computer-networks/transport-application-layer-interview-questions-computer-networks/"},{"t":"InterviewBit: Networking interview questions","u":"https://www.interviewbit.com/networking-interview-questions/"}],"x":[{"t":"Answer out loud in 3 minutes: what happens when you type google.com and press Enter? (DNS, TCP, TLS, HTTP, render)"}],"note":"","q":1,"n":76},{"ph":3,"top":"Weekly review (light day)","v":[],"r":[],"x":[{"t":"Redraw OSI, the handshake and a DNS lookup from memory."},{"t":"Read your notes for this week once."},{"t":"Write 3 questions you would ask an interviewer about these topics, then answer them."}],"note":"Sunday-style rest day. Keep it short, but do not skip it.","n":77},{"ph":4,"top":"Rapid fire: OOP","v":[],"r":[{"t":"InterviewBit: OOPs interview questions","u":"https://www.interviewbit.com/oops-interview-questions/"}],"x":[{"t":"Pick 20 questions. 45 seconds each, out loud, timer on. Re-watch only the parts you starred."}],"note":"","q":1,"n":78},{"ph":4,"top":"Rapid fire: Operating Systems","v":[],"r":[{"t":"InterviewBit: Operating system interview questions","u":"https://www.interviewbit.com/operating-system-interview-questions/"}],"x":[{"t":"20 questions, 45 seconds each. Then solve 1 scheduling and 1 page-replacement numerical."}],"note":"","q":1,"n":79},{"ph":4,"top":"Rapid fire: DBMS and SQL","v":[],"r":[{"t":"InterviewBit: DBMS interview questions","u":"https://www.interviewbit.com/dbms-interview-questions/"}],"x":[{"t":"20 questions, 45 seconds each. Then write 5 SQL queries on paper: joins, GROUP BY, Nth salary, duplicates, window function."}],"note":"","q":1,"n":80},{"ph":4,"top":"Rapid fire: Computer Networks","v":[],"r":[{"t":"InterviewBit: Networking interview questions","u":"https://www.interviewbit.com/networking-interview-questions/"}],"x":[{"t":"20 questions, 45 seconds each. Then one subnetting numerical."}],"note":"","q":1,"n":81},{"ph":4,"top":"Your projects through a CS lens","v":[],"r":[],"x":[{"t":"For Anvaya CRM answer out loud: your schema and why, which fields you would index, what happens on login (HTTP, JWT, TCP), and how Node handles 100 requests at once."}],"note":"Interviewers love CS questions about your own project. This is where you score extra.","q":1,"n":82},{"ph":4,"top":"Mixed mock interview","v":[],"r":[{"t":"GfG: OS, CN and DBMS interview questions","u":"https://www.geeksforgeeks.org/interview-prep/os-cn-dbms-interview-questions/"}],"x":[{"t":"30 minute mock: a friend picks 10 random questions from this page (or record yourself). Score each answer 0, 1 or 2."}],"note":"","q":1,"n":83},{"ph":4,"top":"Final mock and weak spots list","v":[],"r":[],"x":[{"t":"One more 30 minute mixed mock. Then write your 10 weakest topics and give each a 15 minute fix this week."}],"note":"Done. From here, 15 minutes of rapid fire twice a week keeps it fresh until placements.","q":1,"n":84}];
+const PHASES = ["OOP in C++", "Operating Systems", "DBMS", "Computer Networks", "Mock and revise"];
+const KEY = "cs84.v1";
+let st = {t:{}, start:"", ph:-1, hide:false};
+try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isDes = d => !!d.q;
+const isRev = d => d.top.startsWith("Weekly review");
+
+function items(d){
+  const a = [];
+  d.v.forEach((x,i)=>a.push("v"+d.n+"-"+i));
+  d.r.forEach((x,i)=>a.push("r"+d.n+"-"+i));
+  d.x.forEach((x,i)=>a.push("x"+d.n+"-"+i));
+  return a;
+}
+function dateOf(n){
+  if (!st.start) return null;
+  const t = new Date(st.start + "T00:00:00");
+  if (isNaN(t)) return null;
+  t.setDate(t.getDate() + n - 1);
+  return t;
+}
+const fmt = t => t.toLocaleDateString("en-IN", {weekday:"short", day:"numeric", month:"short"});
+const vurl = v => "https://www.youtube.com/watch?v=" + encodeURIComponent(v.id) + (v.s ? "&t=" + v.s + "s" : "");
+
+function render(){
+  const L = document.getElementById("list");
+  let h = "", lastPh = -1;
+  DATA.forEach(d => {
+    if (st.ph >= 0 && d.ph !== st.ph) return;
+    if (d.ph !== lastPh){
+      const ds = DATA.filter(x=>x.ph===d.ph);
+      h += `<div class="ph"><span>${esc(PHASES[d.ph])}</span><span>Days ${ds[0].n} to ${ds[ds.length-1].n}</span></div>`;
+      lastPh = d.ph;
+    }
+    const dt = dateOf(d.n);
+    let body = "";
+    if (d.v.length) body += `<div class="sec"><h4>Watch</h4>` + d.v.map((v,i)=>`<label class="it" data-k="v${d.n}-${i}"><input type="checkbox"><a href="${esc(vurl(v))}" target="_blank" rel="noopener">${esc(v.t)}</a></label>`).join("") + `</div>`;
+    if (d.r.length) body += `<div class="sec"><h4>Read</h4>` + d.r.map((r,i)=>`<label class="it" data-k="r${d.n}-${i}"><input type="checkbox"><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a></label>`).join("") + `</div>`;
+    if (d.x.length) body += `<div class="sec"><h4>Do</h4>` + d.x.map((x,i)=>`<label class="it" data-k="x${d.n}-${i}"><input type="checkbox"><span class="tx">${esc(x.t)}</span></label>`).join("") + `</div>`;
+    if (d.note) body += `<div class="sec"><div class="note">${esc(d.note)}</div></div>`;
+    const tag = isRev(d) ? '<span class="tag">Review</span>' : (d.ph===4 ? '<span class="tag">Mock</span>' : (d.q ? '<span class="tag">Questions</span>' : ""));
+    h += `<details class="day" id="day${d.n}" data-n="${d.n}"><summary><span class="dn">Day ${d.n}</span><span class="dt">${esc(d.top)}${dt?`<small>${fmt(dt)}</small>`:""}</span>${tag}<span class="cnt"></span></summary>${body}</details>`;
+  });
+  L.innerHTML = h;
+  L.querySelectorAll("label.it").forEach(lab => {
+    const k = lab.dataset.k, cb = lab.querySelector("input");
+    cb.checked = !!st.t[k];
+    cb.addEventListener("change", () => { if (cb.checked) st.t[k] = 1; else delete st.t[k]; save(); refresh(); });
+  });
+  document.body.classList.toggle("hide-done", !!st.hide);
+  refresh();
+}
+
+function refresh(){
+  let dd=0, vi=0, rd=0, ds=0;
+  DATA.forEach(d => {
+    const its = items(d), got = its.filter(k=>st.t[k]).length, full = its.length && got===its.length;
+    if (full){ dd++; if (isDes(d)) ds++; }
+    d.v.forEach((x,i)=>{ if (st.t["v"+d.n+"-"+i]) vi++; });
+    d.r.forEach((x,i)=>{ if (st.t["r"+d.n+"-"+i]) rd++; });
+    const el = document.getElementById("day"+d.n);
+    if (el){
+      el.classList.toggle("full", !!full);
+      el.querySelector(".cnt").textContent = got + "/" + its.length;
+      el.querySelectorAll("label.it").forEach(l => l.classList.toggle("ck", !!st.t[l.dataset.k]));
+    }
+  });
+  document.getElementById("sDays").textContent = dd;
+  document.getElementById("sVid").textContent = vi;
+  document.getElementById("sRead").textContent = rd;
+  document.getElementById("sDes").textContent = ds;
+  document.getElementById("bar").style.width = (dd/DATA.length*100).toFixed(1) + "%";
+  markToday();
+}
+function todayN(){
+  if (!st.start) return null;
+  const s = new Date(st.start + "T00:00:00"), now = new Date();
+  now.setHours(0,0,0,0);
+  const n = Math.round((now - s)/86400000) + 1;
+  return (n>=1 && n<=DATA.length) ? n : null;
+}
+function markToday(){
+  document.querySelectorAll("details.day.today").forEach(e=>e.classList.remove("today"));
+  const n = todayN();
+  if (n){ const el = document.getElementById("day"+n); if (el) el.classList.add("today"); }
+}
+function chips(){
+  const c = document.getElementById("chips");
+  const all = [["All",-1]].concat(PHASES.map((p,i)=>[p,i]));
+  c.innerHTML = all.map(([p,i])=>`<button data-ph="${i}" class="${st.ph===i?"on":""}">${esc(p)}</button>`).join("");
+  c.querySelectorAll("button").forEach(b => b.onclick = () => { st.ph = +b.dataset.ph; save(); chips(); render(); });
+}
+function startWarn(){
+  const w = document.getElementById("startWarn");
+  if (!st.start){ w.textContent = "Tip: start on a Monday, so review days land on Sundays."; return; }
+  const t = new Date(st.start + "T00:00:00");
+  w.textContent = (t.getDay() !== 1) ? "Not a Monday. That is fine, review days will just fall on other days." : "";
+}
+
+document.getElementById("start").value = st.start || "";
+document.getElementById("start").addEventListener("change", e => { st.start = e.target.value; save(); startWarn(); render(); });
+document.getElementById("goBtn").onclick = () => {
+  let n = todayN();
+  if (!n){ const d = DATA.find(d => items(d).some(k=>!st.t[k])); n = d ? d.n : DATA.length; }
+  if (st.ph >= 0 && DATA[n-1].ph !== st.ph){ st.ph = -1; save(); chips(); render(); }
+  const el = document.getElementById("day"+n);
+  if (el){ el.open = true; el.scrollIntoView({behavior:"smooth", block:"start"}); }
+};
+const hb = document.getElementById("hideBtn");
+const hbSync = () => { hb.classList.toggle("on", !!st.hide); hb.textContent = st.hide ? "Show done days" : "Hide done days"; };
+hb.onclick = () => { st.hide = !st.hide; save(); hbSync(); document.body.classList.toggle("hide-done", st.hide); };
+hbSync();
+const bk = document.getElementById("bk"), bkText = document.getElementById("bkText"), bkMsg = document.getElementById("bkMsg"), bkApply = document.getElementById("bkApply");
+document.getElementById("backupBtn").onclick = () => {
+  bk.style.display = "block"; bkApply.style.display = "none";
+  bkMsg.textContent = "Copy this code and keep it somewhere safe (notes app, WhatsApp to yourself).";
+  bkText.value = btoa(unescape(encodeURIComponent(JSON.stringify({t:st.t, start:st.start}))));
+  bkText.select();
+};
+document.getElementById("restoreBtn").onclick = () => {
+  bk.style.display = "block"; bkApply.style.display = "inline-block";
+  bkMsg.textContent = "Paste your backup code, then press Load. This replaces the ticks on this device.";
+  bkText.value = ""; bkText.focus();
+};
+bkApply.onclick = () => {
+  try {
+    const o = JSON.parse(decodeURIComponent(escape(atob(bkText.value.trim()))));
+    if (!o || typeof o.t !== "object") throw 0;
+    st.t = o.t; st.start = o.start || ""; save();
+    document.getElementById("start").value = st.start; startWarn(); render();
+    bkMsg.textContent = "Loaded. Your ticks are back.";
+  } catch(e) { bkMsg.textContent = "That code did not work. Copy the whole code and try again."; }
+};
+document.getElementById("bkClose").onclick = () => { bk.style.display = "none"; };
+const rb = document.getElementById("resetBtn"); let armed = false;
+rb.onclick = () => {
+  if (!armed){ armed = true; rb.textContent = "Sure? Press again to erase all ticks"; setTimeout(()=>{ armed=false; rb.textContent="Reset"; }, 4000); return; }
+  st.t = {}; save(); armed = false; rb.textContent = "Reset"; render();
+};
+startWarn(); chips(); render();
+</script>
+</body>
+</html>
